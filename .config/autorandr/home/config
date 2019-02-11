@@ -1,6 +1,10 @@
-output DP2
+output DP1
 off
-output DP3
+output DP1-1
+off
+output DP1-8
+off
+output DP2
 off
 output VIRTUAL1
 off
@@ -9,7 +13,7 @@ mode 1920x1080
 pos 0x0
 primary
 rate 60.00
-output DP1
+output DP3
 mode 2560x1440
 pos 1920x0
 rate 59.95
