@@ -48,3 +48,15 @@
   defaultBranch = main
 [gpg]
   program = /opt/homebrew/bin/gpg
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+
+# work config
+[includeIf "gitdir:~/go/src/github.com/work/"]
+  path = ~/.config/git/work
+[includeIf "gitdir:~/go/src/git.work.eficode.io/"]
+  path = ~/.config/git/work
