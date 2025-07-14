@@ -23,3 +23,8 @@ dir = "plugins/git"
 github = "ohmyzsh/ohmyzsh"
 dir = "plugins/kubectl"
 
+[plugins.work]
+local = "~/go/src/github.com/work/private-shell"
+
+[plugins.work.hooks]
+post = "k8s_init benj@work.app"
