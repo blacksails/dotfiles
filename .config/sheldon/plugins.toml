@@ -27,4 +27,5 @@ dir = "plugins/kubectl"
 local = "~/go/src/github.com/work/private-shell"
 
 [plugins.work.hooks]
-post = "k8s_init benj@work.app"
+# initialize kubernetes and remove work keybinds 🙃
+post = "k8s_init benj@work.app && bindkey -d && bindkey -v"
