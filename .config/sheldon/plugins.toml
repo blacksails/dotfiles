@@ -28,4 +28,4 @@ local = "~/go/src/github.com/work/private-shell"
 
 [plugins.work.hooks]
 # initialize kubernetes and remove work keybinds 🙃
-post = "k8s_init benj@work.app && bindkey -d && bindkey -v"
+post = "which k8s_init > /dev/null && k8s_init benj@work.app && bindkey -d && bindkey -v"
