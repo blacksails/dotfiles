@@ -27,6 +27,12 @@ zinit ice as"command" from"gh-r" \
     atpull"%atclone" src"init.zsh"
 zinit light ajeetdsouza/zoxide
 
+# go-fly
+zinit ice as"command" from"gh-r" pick"fly" \
+    atclone"./fly init > init.zsh; ./fly refresh &!" \
+    atpull"%atclone" src"init.zsh"
+zinit light TheOneWithTheWrench/go-fly
+
 # Local config files (load immediately - exports/aliases needed early)
 for conf in $ZDOTDIR/conf.d/*.zsh; do
     source "$conf"
@@ -56,10 +62,10 @@ zinit wait lucid for \
 #zinit ice wait lucid \
 #    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell-core/private-shell-core.plugin.zsh ]]" \
 #    pick"private-shell-core/private-shell-core.plugin.zsh"
-zinit ice wait lucid \
-    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell.plugin.zsh ]]" \
-    pick"private-shell.plugin.zsh"
-zinit light ~/go/src/github.com/work/private-shell
+#zinit ice wait lucid \
+#    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell.plugin.zsh ]]" \
+#    pick"private-shell.plugin.zsh"
+#zinit light ~/go/src/github.com/work/private-shell
 
 # Completions (deferred - generated on install/update, cached otherwise)
 zinit ice wait lucid as"completion" has"kubectl" id-as"kubectl-comp" \
