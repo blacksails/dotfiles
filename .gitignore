@@ -1,5 +1,6 @@
 /.files
 /.config/zsh/.zcompdump
+/.config/zsh/.zcompcache
 /.config/zsh/**/*.zwc
 /.config/zsh/secrets.zsh
 /.config/zsh/secrets.d/*
