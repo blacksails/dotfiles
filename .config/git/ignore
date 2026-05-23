@@ -45,3 +45,6 @@ Session.vim
 
 ### vscode ###
 .vscode
+
+**/.claude/settings.local.json
+**/.claude
