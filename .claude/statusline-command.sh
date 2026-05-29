@@ -58,7 +58,7 @@ cost=$(echo "$total_input $total_output $cache_write $cache_read" | awk '{
        + (output_tok / 1000000 * 1.50)
   printf "$%.4f", cost
 }')
-cost_part="${BRIGHT_YELLOW} ${cost}${RESET}"
+cost_part="${BRIGHT_YELLOW}󰆒 ${cost}${RESET}"
 
 # 5. 7-day rate-limit % — only when present
 week_pct=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
