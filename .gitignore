@@ -14,3 +14,9 @@
 /.config/jgit
 /.config/gh
 /.config/kitty/kitty.conf.bak
+
+# ~/.claude: track only settings.json (theme + statusLine) — overrides
+# the global **/.claude rule in ~/.config/git/ignore
+!/.claude/
+/.claude/*
+!/.claude/settings.json
