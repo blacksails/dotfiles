@@ -17,10 +17,10 @@ SEP="${DARK_GREY} │ ${RESET}"
 # 1. Directory / repo name
 repo_name=$(echo "$input" | jq -r '.workspace.repo.name // empty')
 if [ -n "$repo_name" ]; then
-  dir_part="${BRIGHT_CYAN}${BOLD} ${repo_name}${RESET}"
+  dir_part="${BRIGHT_CYAN}${BOLD} ${repo_name}${RESET}"
 else
   cwd=$(echo "$input" | jq -r '.workspace.current_dir // .cwd')
-  dir_part="${BRIGHT_CYAN}${BOLD} $(basename "$cwd")${RESET}"
+  dir_part="${BRIGHT_CYAN}${BOLD} $(basename "$cwd")${RESET}"
 fi
 
 # 2. Model name
