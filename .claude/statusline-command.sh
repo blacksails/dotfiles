@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 input=$(cat)
 
-# Standard 16-color ANSI codes
-RESET='\033[0m'
-BOLD='\033[1m'
-DIM='\033[2m'
-BRIGHT_CYAN='\033[96m'
-BRIGHT_MAGENTA='\033[95m'
-BRIGHT_GREEN='\033[92m'
-BRIGHT_YELLOW='\033[93m'
-BRIGHT_RED='\033[91m'
-DARK_GREY='\033[90m'
+# Standard 16-color ANSI codes (using $'...' so variables hold real escape bytes)
+RESET=$'\033[0m'
+BOLD=$'\033[1m'
+DIM=$'\033[2m'
+BRIGHT_CYAN=$'\033[96m'
+BRIGHT_MAGENTA=$'\033[95m'
+BRIGHT_GREEN=$'\033[92m'
+BRIGHT_YELLOW=$'\033[93m'
+BRIGHT_RED=$'\033[91m'
+DARK_GREY=$'\033[90m'
 
 SEP="${DARK_GREY} │ ${RESET}"
 
@@ -68,4 +68,4 @@ else
   week_part=""
 fi
 
-printf "${dir_part}${SEP}${model_part}${SEP}${ctx_part}${SEP}${cost_part}${week_part}\n"
+printf '%s\n' "${dir_part}${SEP}${model_part}${SEP}${ctx_part}${SEP}${cost_part}${week_part}"
