@@ -27,38 +27,27 @@ fi
 model=$(echo "$input" | jq -r '.model.display_name // .model.id // "unknown"')
 model_part="${BRIGHT_MAGENTA}󱜙 ${model}${RESET}"
 
-# 3. Context usage %
+# 3. Context usage % — hidden until the first API response gives us numbers
 used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 if [ -n "$used_pct" ]; then
   pct_int=$(printf "%.0f" "$used_pct")
   if [ "$pct_int" -ge 80 ]; then
-    ctx_part="${BRIGHT_YELLOW}󰾆 ${pct_int}%${RESET}"
+    ctx_part="${SEP}${BRIGHT_YELLOW}󰾆 ${pct_int}%${RESET}"
   else
-    ctx_part="${BRIGHT_GREEN}󰾆 ${pct_int}%${RESET}"
+    ctx_part="${SEP}${BRIGHT_GREEN}󰾆 ${pct_int}%${RESET}"
   fi
 else
-  ctx_part="${DIM}󰾆 --%${RESET}"
+  ctx_part=""
 fi
 
-# 4. Session cost estimate
-# Pricing per million tokens (approximate, Sonnet-class):
-#   input / cache_read: $0.30/M, cache_write: $1.20/M, output: $1.50/M
-total_input=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
-total_output=$(echo "$input" | jq -r '.context_window.total_output_tokens // 0')
-cache_write=$(echo "$input" | jq -r '.context_window.current_usage.cache_creation_input_tokens // 0')
-cache_read=$(echo "$input" | jq -r '.context_window.current_usage.cache_read_input_tokens // 0')
-
-cost=$(echo "$total_input $total_output $cache_write $cache_read" | awk '{
-  input_tok  = $1; output_tok = $2; cw_tok = $3; cr_tok = $4
-  regular = input_tok - cw_tok - cr_tok
-  if (regular < 0) regular = 0
-  cost = (regular    / 1000000 * 0.30) \
-       + (cr_tok     / 1000000 * 0.30) \
-       + (cw_tok     / 1000000 * 1.20) \
-       + (output_tok / 1000000 * 1.50)
-  printf "$%.4f", cost
-}')
-cost_part="${BRIGHT_YELLOW}󰆒 ${cost}${RESET}"
+# 4. Session cost — use Claude Code's cumulative client-side estimate (matches /usage).
+# Hidden until it is present and non-zero.
+cost_usd=$(echo "$input" | jq -r '.cost.total_cost_usd // empty')
+cost_part=""
+if [ -n "$cost_usd" ] && awk "BEGIN{exit !($cost_usd > 0)}"; then
+  cost_fmt=$(printf '$%.2f' "$cost_usd")
+  cost_part="${SEP}${BRIGHT_YELLOW}󰆒 ${cost_fmt}${RESET}"
+fi
 
 # 5. 7-day rate-limit % — only when present
 week_pct=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
@@ -68,4 +57,4 @@ else
   week_part=""
 fi
 
-printf '%s\n' "${dir_part}${SEP}${model_part}${SEP}${ctx_part}${SEP}${cost_part}${week_part}"
+printf '%s\n' "${dir_part}${SEP}${model_part}${ctx_part}${cost_part}${week_part}"
