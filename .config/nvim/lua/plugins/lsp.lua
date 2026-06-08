@@ -103,6 +103,7 @@ return {
 				"gopls",
 				"lua_ls",
 				"bashls",
+				"vtsls",
 			},
 		},
 		config = function(_, opts)
