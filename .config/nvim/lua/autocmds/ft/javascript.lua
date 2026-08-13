@@ -3,13 +3,9 @@ local M = {}
 function M.setup(grp)
     vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
         group = grp,
-        pattern = { "*.ts", "*.js" },
+        pattern = { "*.ts", "*.js", "*.tsx", "*.jsx" },
         callback = function(ev)
-            vim.api.nvim_buf_call(ev.buf, function()
-                vim.bo.tabstop = 2
-                vim.bo.softtabstop = 2
-                vim.bo.shiftwidth = 2
-            end)
+            vim.treesitter.start(ev.buf)
         end,
     })
 end

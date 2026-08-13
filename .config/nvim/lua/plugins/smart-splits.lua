@@ -8,7 +8,8 @@ return {
         { "<C-l>", function() require("smart-splits").move_cursor_right() end, desc = "Move to right split" },
     },
     opts = {
-        multiplexer_integration = "zellij",
-        at_edge = "wrap",
+        multiplexer_integration = "kitty",
+        -- "wrap" is unsupported with kitty (it can't report pane layout via CLI)
+        at_edge = "stop",
     },
 }

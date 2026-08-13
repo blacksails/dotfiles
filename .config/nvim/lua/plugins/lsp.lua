@@ -73,7 +73,7 @@ return {
 					map("n", "<leader>vrn", "Rename", function()
 						vim.lsp.buf.rename()
 					end)
-					map("n", "<leader>vca", "Code action", function()
+					map({ "n", "x" }, "<leader>vca", "Code action", function()
 						vim.lsp.buf.code_action()
 					end)
 					map("n", "<leader>vd", "Show diagnostics", function()
