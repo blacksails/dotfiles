@@ -102,7 +102,9 @@ return {
 	version = false,
 	dependencies = { "nvim-mini/mini.icons" },
 	config = config,
-	lazy = true,
+	-- Not lazy loaded on purpose: `use_as_default_explorer` needs to be set up
+	-- before startup buffers are entered, so `nvim path/to/dir` opens mini.files
+	lazy = false,
 	keys = {
 		{
 			"<leader>pV",
