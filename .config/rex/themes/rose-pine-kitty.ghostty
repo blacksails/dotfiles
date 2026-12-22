@@ -1,4 +1,4 @@
-# Rosé Pine — copied from ~/.config/kitty/themes/rose-pine.conf
+# Rosé Pine — palette adapted from the original Kitty theme
 # Original theme by mvllow, MIT license: https://github.com/rose-pine/kitty
 background = #191724
 foreground = #e0def4
