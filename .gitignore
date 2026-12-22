@@ -28,7 +28,6 @@
 /.mcp-cache.json
 /.claude.json
 /.claude.json.*
-/.codex/auth.json
 /.pi/**/auth.json
 /.pi/**/mcp-auth.json
 /.pi/**/credentials/
@@ -68,9 +67,8 @@
 /.config/pi/agent/bin/*
 !/.config/pi/agent/bin/ctrl-g-editor.sh
 
-# ~/.claude: track only settings.json (theme + statusLine) — overrides
-# the global **/.claude rule in ~/.config/git/ignore
-!/.claude/
-/.claude/*
-!/.claude/settings.json
-!/.claude/statusline-command.sh
+# Retired tools: keep local settings, credentials and history out of dotfiles
+/.claude/
+/.codex/
+/.config/glow/
+/.config/opencode/
