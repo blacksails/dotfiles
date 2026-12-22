@@ -23,6 +23,14 @@
 /.docker/
 /.npmrc
 /.mcp-auth/
+/.mcp-auth.json
+/.mcp-cache.json
+/.claude.json
+/.claude.json.*
+/.codex/auth.json
+/.pi/**/auth.json
+/.pi/**/mcp-auth.json
+/.pi/**/credentials/
 /.pi-mcp-adapter/
 /.google_workspace_mcp/
 /.config/AWSVPNClient/
@@ -43,11 +51,14 @@
 /.config/homebrew/trust.json*
 /.config/**/*.bak
 
+# MCP: track only server definitions, never OAuth state or client credentials
+/.config/mcp/*
+!/.config/mcp/mcp.json
+
 # Pi: keep personal configs and custom code, not credentials or runtime data
 /.config/pi/agent/*
 !/.config/pi/agent/settings.json
 !/.config/pi/agent/models.json
-!/.config/pi/agent/mcp.json
 !/.config/pi/agent/model-provider-filter.json
 !/.config/pi/agent/web-search.json
 !/.config/pi/agent/extensions/
