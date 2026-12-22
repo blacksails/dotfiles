@@ -32,7 +32,7 @@ map("n", "Q", "<nop>")
 map("n", "<leader>f", vim.lsp.buf.format)
 
 -- quickfix list navigation (centered)
--- NOTE: <C-j>/<C-k> are reserved for split navigation (see plugins/smart-splits.lua)
+-- NOTE: <C-j>/<C-k> are reserved for split navigation (see plugins/rex-navigator.lua)
 map("n", "]q", "<cmd>cnext<CR>zz")
 map("n", "[q", "<cmd>cprev<CR>zz")
 -- location list navigation (centered)
