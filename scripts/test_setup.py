@@ -102,6 +102,9 @@ class SetupTests(unittest.TestCase):
             shutil.copytree(ROOT / 'scripts', fixture / 'scripts')
             for file in ['Brewfile', '.tool-versions']:
                 shutil.copy2(ROOT / file, fixture / file)
+            template = Path('.config/pi/agent/settings.example.json')
+            (fixture / template).parent.mkdir(parents=True)
+            shutil.copy2(ROOT / template, fixture / template)
         return subprocess.run(['bash', str(fixture / 'scripts/main.sh')], cwd=self.root,
                               env={**self.env, **overrides}, capture_output=True, text=True)
 
@@ -226,17 +229,18 @@ class SetupTests(unittest.TestCase):
         installs = [args[1:] for args in self.commands('asdf') if args[0] == 'install']
         self.assertEqual(installs, [line.split() for line in versions.read_text().splitlines()])
 
-    def test_work_shell_is_optional(self):
+    def test_private_shell_configuration_is_optional(self):
         source = (ROOT / '.config/zsh/.zshrc').read_text()
-        start = source.index('if command -v workshell')
-        block = source[start:source.index('\nfi', start) + 3]
-        command = ['/bin/zsh', '-f', '-c', block + '\nprint -r -- "${work_READY:-no}"']
-        result = subprocess.run(command, env=self.env, check=True, capture_output=True, text=True)
+        start = source.index('for secret in ')
+        block = source[start:source.index('\ndone', start) + 5]
+        command = ['/bin/zsh', '-f', '-c', block + '\nprint -r -- "${LOCAL_READY:-no}"']
+        config = self.home / '.config/zsh'
+        env = {**self.env, 'ZDOTDIR': str(config)}
+        result = subprocess.run(command, env=env, check=True, capture_output=True, text=True)
         self.assertEqual(result.stdout.strip(), 'no')
-        work = self.bin / 'workshell'
-        work.write_text('#!/bin/sh\nprintf "%s\\n" "export work_READY=yes"\n')
-        work.chmod(0o755)
-        result = subprocess.run(command, env=self.env, check=True, capture_output=True, text=True)
+        (config / 'secrets.d').mkdir(parents=True)
+        (config / 'secrets.d/work.zsh').write_text('export LOCAL_READY=yes\n')
+        result = subprocess.run(command, env=env, check=True, capture_output=True, text=True)
         self.assertEqual(result.stdout.strip(), 'yes')
 
     def test_brewfile_matches_the_selected_package_list(self):
@@ -272,6 +276,27 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(len(self.commands('curl')), 1)
         self.assertIn('https://pi.dev/install.sh', self.commands('curl')[0])
         self.assertEqual(self.commands('pi'), [['--version']])
+        settings = json.loads((self.home / '.config/pi/agent/settings.json').read_text())
+        self.assertEqual(settings, json.loads((ROOT / '.config/pi/agent/settings.example.json').read_text()))
+
+    def test_private_pi_settings_are_not_overwritten(self):
+        (self.bin / 'pi').symlink_to(self.bin / 'driver')
+        settings = self.home / '.config/pi/agent/settings.json'
+        settings.parent.mkdir(parents=True)
+        private = {'defaultProvider': 'private-provider', 'defaultModel': 'private-model'}
+        settings.write_text(json.dumps(private))
+        self.assert_ok(self.setup_machine())
+        self.assertEqual(json.loads(settings.read_text()), private)
+
+    def test_private_pi_settings_link_is_not_replaced(self):
+        (self.bin / 'pi').symlink_to(self.bin / 'driver')
+        settings = self.home / '.config/pi/agent/settings.json'
+        settings.parent.mkdir(parents=True)
+        target = self.root / 'private-settings.json'
+        settings.symlink_to(target)
+        self.assert_ok(self.setup_machine())
+        self.assertTrue(settings.is_symlink())
+        self.assertFalse(target.exists())
 
     def test_failed_pi_download_does_not_report_success(self):
         result = self.setup_machine(CURL_STATUS='22')

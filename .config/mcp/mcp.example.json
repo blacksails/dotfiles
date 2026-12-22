@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "example": {
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_TOKEN}"
+      }
+    }
+  }
+}

@@ -7,7 +7,12 @@
 /.config/zsh/secrets.d/*
 /.config/zsh/.zsh_sessions
 /.config/zsh/.zsh_history
-/.config/git/auth
+# Machine/account-specific configuration is local-only.
+/.config/private/
+/.config/git/*
+!/.config/git/config
+!/.config/git/ignore
+/.config/nvim/lua/plugins/zz_local.lua
 /.config/nvim/plugin/packer_compiled.lua
 /.config/gradle
 /.config/karabiner/automatic_backups
@@ -23,6 +28,8 @@
 /.ssh/
 /.docker/
 /.npmrc
+/.mcp.json
+/.pi/mcp.json
 /.mcp-auth/
 /.mcp-auth.json
 /.mcp-cache.json
@@ -51,15 +58,13 @@
 /.config/homebrew/trust.json*
 /.config/**/*.bak
 
-# MCP: track only server definitions, never OAuth state or client credentials
+# Live MCP definitions may contain private client identifiers; track examples only.
 /.config/mcp/*
-!/.config/mcp/mcp.json
+!/.config/mcp/mcp.example.json
 
-# Pi: keep personal configs and custom code, not credentials or runtime data
+# Pi: publish portable templates and custom code, not live account/runtime data
 /.config/pi/agent/*
-!/.config/pi/agent/settings.json
-!/.config/pi/agent/models.json
-!/.config/pi/agent/model-provider-filter.json
+!/.config/pi/agent/settings.example.json
 !/.config/pi/agent/web-search.json
 !/.config/pi/agent/extensions/
 !/.config/pi/agent/themes/

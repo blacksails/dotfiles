@@ -38,7 +38,7 @@
  *   - Sweeps stale per-session context files so they don't accumulate.
  *
  * You must set `externalEditor` in settings.json to the wrapper script:
- *   "externalEditor": "private-value"
+ *   "externalEditor": "ctrl-g-editor.sh"
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";

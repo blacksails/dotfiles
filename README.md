@@ -41,21 +41,35 @@ exec zsh
 This setup does not configure macOS defaults or uninstall existing apps.
 Rex replaces Kitty, and AeroSpace is no longer managed.
 
-## Pi and work
+## Pi and private local configuration
 
-Pi belongs to the normal machine setup. Its config lives in
-`~/.config/pi/agent`; configured Pi packages install when Pi starts.
+Pi belongs to the normal machine setup. Portable UI defaults are tracked in
+`.config/pi/agent/settings.example.json`. Setup copies that template only when
+there is no live settings file; it never replaces existing private settings.
+The editor helper is found through Pi's `bin` directory on `PATH`.
 
-The saved model defaults and `@work/pi-work-litellm` package are personal
-preferences for using work. They are preserved, but require your work access
-to use that provider. On a personal machine, use `/login` and `/model` to choose
-a provider you can access. The setup does not install company tooling or
-authenticate on your behalf. `workshell` is loaded only when available;
-work manages tools such as `kubectl` separately.
+These live files are local-only and ignored by Git:
 
-MCP server definitions live only in `~/.config/mcp/mcp.json`. Setup does not
-create harness-specific links. Credentials, OAuth state, and session data are
-ignored; the definitions contain only references to secrets stored elsewhere.
+- `~/.config/pi/agent/settings.json`: provider, model, and package choices.
+- `~/.config/pi/agent/models.json`: custom model/provider endpoints.
+- `~/.config/pi/agent/model-provider-filter.json`: private model filters.
+- `~/.config/mcp/mcp.json`: actual server definitions and account identifiers.
+
+Private work integration lives under `~/.config/private/` (also ignored):
+
+- `git/config` supplies client-specific rules through Git's optional include.
+- `shell.zsh` is loaded by the ignored `~/.config/zsh/secrets.d/work.zsh`.
+- `nvim.lua` is loaded by the ignored Neovim plugin spec
+  `~/.config/nvim/lua/plugins/zz_local.lua`.
+
+A fresh checkout works without these private files. Keep their backups in
+approved private storage, not this repository. Git identity and email can
+remain in the portable Git config.
+
+MCP uses the XDG file above. `mcp.example.json` demonstrates the shape with a
+placeholder service and an environment-variable reference; it is not a live
+account configuration. Setup creates no MCP links. Credentials, OAuth state,
+and session data are never intended to be tracked.
 
 ## Day to day
 

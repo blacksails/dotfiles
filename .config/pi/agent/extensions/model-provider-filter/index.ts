@@ -8,10 +8,10 @@
  *
  * Configure the whitelist in either place (env var wins):
  *
- *   1. Env var  PI_BEDROCK_MODEL_FILTER="private-value,eu.*claude*"
- *      Env var  PI_BEDROCK_MODEL_FILTER_EXCLUDE="private-value"
+ *   1. Env var  PI_BEDROCK_MODEL_FILTER="vendor.model-*,vendor.other-*"
+ *      Env var  PI_BEDROCK_MODEL_FILTER_EXCLUDE="*preview*"
  *   2. JSON file <config-dir>/model-provider-filter.json
- *        { "include": ["private-value"], "exclude": ["private-value"] }
+ *        { "include": ["vendor.model-*"], "exclude": ["*preview*"] }
  *
  *      <config-dir> is $PI_CODING_AGENT_DIR when set, else ~/.pi/agent.
  *

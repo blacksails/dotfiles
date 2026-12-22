@@ -1,0 +1,16 @@
+{
+  "theme": "rose-pine",
+  "quietStartup": true,
+  "defaultThinkingLevel": "high",
+  "externalEditor": "ctrl-g-editor.sh",
+  "packages": [
+    "npm:pi-web-access",
+    "npm:@dietrichgebert/ponytail"
+  ],
+  "tuiMode": "fullscreen",
+  "showHardwareCursor": true,
+  "outputPad": 0,
+  "markdown": {
+    "codeBlockIndent": ""
+  }
+}

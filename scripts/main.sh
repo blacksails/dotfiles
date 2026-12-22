@@ -12,6 +12,10 @@ source "$script_dir/asdf.sh"
 
 export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi/agent"
 export PATH="$HOME/.local/bin:$PI_CODING_AGENT_DIR/bin:$PATH"
+mkdir -p "$PI_CODING_AGENT_DIR"
+if [[ ! -e "$PI_CODING_AGENT_DIR/settings.json" && ! -L "$PI_CODING_AGENT_DIR/settings.json" ]]; then
+    cp -n "$script_dir/../.config/pi/agent/settings.example.json" "$PI_CODING_AGENT_DIR/settings.json"
+fi
 if ! command -v pi >/dev/null 2>&1; then
     installer=$(mktemp)
     trap 'rm -f "$installer"' EXIT

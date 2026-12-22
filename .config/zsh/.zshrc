@@ -58,17 +58,6 @@ zinit wait lucid for \
     OMZP::git \
     OMZP::kubectl
 
-# Load work plugin if available
-#zinit ice wait lucid \
-#    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell-core/private-shell-core.plugin.zsh ]]" \
-#    pick"private-shell-core/private-shell-core.plugin.zsh"
-#zinit ice wait lucid \
-#    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell.plugin.zsh ]]" \
-#    pick"private-shell.plugin.zsh"
-#zinit light ~/go/src/github.com/work/private-shell
-if command -v workshell >/dev/null 2>&1; then
-    eval "$(workshell init zsh)"
-fi
 
 # Completions (deferred - generated on install/update, cached otherwise)
 zinit ice wait lucid as"completion" has"kubectl" id-as"kubectl-comp" \

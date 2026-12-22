@@ -1,4 +1,4 @@
-# Personal command-line tools; Starship is managed by Zinit, kubectl by work.
+# Personal command-line tools; Starship is managed by Zinit.
 brew "asdf"
 brew "neovim"
 brew "ripgrep"
