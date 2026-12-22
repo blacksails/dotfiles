@@ -16,6 +16,46 @@
 /.config/kitty/kitty.conf.bak
 /.config/kitty/__pycache__
 
+# Credentials and local account state
+/.aws/
+/.kube/
+/.ssh/
+/.docker/
+/.npmrc
+/.mcp-auth/
+/.pi-mcp-adapter/
+/.google_workspace_mcp/
+/.config/AWSVPNClient/
+/.config/github-copilot/
+/.config/gws/
+/.config/op/
+/.config/release-manager/
+
+# Generated files and application state
+/.cache/
+/.npm/
+/.local/share/
+/.amp/
+/.config/.wrangler/
+/.config/1Password/
+/.config/cagent/
+/.config/configstore/
+/.config/homebrew/trust.json*
+/.config/**/*.bak
+
+# Pi: keep personal configs and custom code, not credentials or runtime data
+/.config/pi/agent/*
+!/.config/pi/agent/settings.json
+!/.config/pi/agent/models.json
+!/.config/pi/agent/mcp.json
+!/.config/pi/agent/model-provider-filter.json
+!/.config/pi/agent/web-search.json
+!/.config/pi/agent/extensions/
+!/.config/pi/agent/themes/
+!/.config/pi/agent/bin/
+/.config/pi/agent/bin/*
+!/.config/pi/agent/bin/ctrl-g-editor.sh
+
 # ~/.claude: track only settings.json (theme + statusLine) — overrides
 # the global **/.claude rule in ~/.config/git/ignore
 !/.claude/
