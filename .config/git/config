@@ -61,3 +61,5 @@
   path = ~/.config/git/work
 [includeIf "gitdir:~/go/src/github.com/work/"]
   path = ~/.config/git/work
+[url "ssh://git@github.com/work/"]
+	insteadOf = https://github.com/work/
