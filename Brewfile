@@ -1,0 +1,27 @@
+# Personal command-line tools; Starship is managed by Zinit, kubectl by work.
+brew "asdf"
+brew "neovim"
+brew "ripgrep"
+brew "eza"
+brew "gh"
+brew "stern"
+brew "fzf"
+brew "jq"
+
+# Build dependencies for the Python runtime installed by asdf.
+brew "pkgconf"
+brew "openssl@3"
+brew "readline"
+brew "sqlite"
+brew "xz"
+brew "zlib"
+brew "zstd"
+
+cask "rex-app"
+cask "zen"
+cask "firefox"
+cask "spotify"
+cask "obsidian"
+cask "karabiner-elements"
+cask "discord"
+cask "font-jetbrains-mono-nerd-font"

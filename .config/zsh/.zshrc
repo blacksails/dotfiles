@@ -66,7 +66,9 @@ zinit wait lucid for \
 #    if"[[ -f ~/go/src/github.com/work/private-shell/private-shell.plugin.zsh ]]" \
 #    pick"private-shell.plugin.zsh"
 #zinit light ~/go/src/github.com/work/private-shell
-eval "$(workshell init zsh)"
+if command -v workshell >/dev/null 2>&1; then
+    eval "$(workshell init zsh)"
+fi
 
 # Completions (deferred - generated on install/update, cached otherwise)
 zinit ice wait lucid as"completion" has"kubectl" id-as"kubectl-comp" \

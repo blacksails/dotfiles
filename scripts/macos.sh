@@ -1,37 +1,19 @@
 #!/usr/bin/env bash
 
-# TODO: add brew installation
-#if ! [ -f /opt/homebrew/bin/brew ]; then
-#fi
+if [[ "$(uname -s)" != Darwin ]]; then
+    echo "This machine setup targets macOS." >&2
+    exit 1
+fi
+if ! xcode-select -p >/dev/null 2>&1; then
+    echo "Install Command Line Tools with xcode-select --install, then rerun setup." >&2
+    exit 1
+fi
+if ! command -v brew >/dev/null 2>&1; then
+    export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+fi
+if ! command -v brew >/dev/null 2>&1; then
+    echo "Install Homebrew from https://brew.sh, then rerun setup." >&2
+    exit 1
+fi
 
-export PATH="/opt/homebrew/bin:$PATH"
-
-brew update
-brew upgrade
-
-# Install brew packages
-brew install \
-  git \
-  neovim \
-  starship \
-  sheldon \
-  ripgrep \
-  eza \
-  asdf \
-  kubectl \
-  gh \
-  watch \
-  stern
-
-# Install brew casks
-brew install --cask \
-  utm \
-  spotify \
-  kitty \
-  firefox \
-  obsidian \
-  nikitabobko/tap/aerospace \
-  karabiner-elements \
-  dropbox \
-  logitech-g-hub \
-  discord
+brew bundle install --no-upgrade --file="$script_dir/../Brewfile"
